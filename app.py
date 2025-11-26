@@ -116,6 +116,8 @@ with gr.Blocks(title="Z-Image-Turbo Demo") as demo:
         inputs=[prompt],
         cache_examples=False,
     )
+
+    gr.Markdown("Demo by [mrfakename](https://x.com/realmrfakename). Model by Alibaba.")
     
     # Connect the generate button
     generate_btn.click(
