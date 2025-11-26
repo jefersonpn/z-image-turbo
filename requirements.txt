@@ -1,2 +1,2 @@
 gradio
-diffusers
+git+https://github.com/huggingface/diffusers
