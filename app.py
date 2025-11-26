@@ -43,7 +43,7 @@ examples = [
 ]
 
 # Build the Gradio interface
-with gr.Blocks(title="Z-Image-Turbo Demo", theme=gr.themes.Soft()) as demo:
+with gr.Blocks(title="Z-Image-Turbo Demo") as demo:
     gr.Markdown(
         """
         # 🎨 Z-Image-Turbo Demo
