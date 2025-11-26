@@ -20,7 +20,7 @@ def generate_image(prompt, height, width, num_inference_steps, seed, randomize_s
         seed = torch.randint(0, 2**32 - 1, (1,)).item()
     
     generator = torch.Generator("cuda").manual_seed(int(seed))
-    
+    print(prompt)
     image = pipe(
         prompt=prompt,
         height=int(height),
