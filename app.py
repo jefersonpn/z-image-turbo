@@ -138,4 +138,4 @@ with gr.Blocks(title="Z-Image-Turbo Demo") as demo:
     )
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(mcp_server=True)
