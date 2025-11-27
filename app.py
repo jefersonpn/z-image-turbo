@@ -121,7 +121,7 @@ with gr.Blocks(title="Z-Image-Turbo Demo") as demo:
         cache_examples=False,
     )
 
-    gr.Markdown("Demo by [mrfakename](https://x.com/realmrfakename). Model by Alibaba. The model is licensed under Apache 2.0, you can use generated images commercially!")
+    gr.Markdown("Demo by [mrfakename](https://x.com/realmrfakename). Model by Alibaba. The model is licensed under Apache 2.0, you can use generated images commercially! Thanks to [multimodalart](https://huggingface.co/multimodalart) for the FA3 + AoTI enhancements/speedups")
     
     # Connect the generate button
     generate_btn.click(
