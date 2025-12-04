@@ -57,9 +57,7 @@ custom_theme = gr.themes.Soft(
 ).set(
     button_primary_background_fill="*primary_500",
     button_primary_background_fill_hover="*primary_600",
-    button_primary_text_weight="600",
     block_title_text_weight="600",
-    block_label_text_weight="500",
 )
 
 # Build the Gradio interface
@@ -260,6 +258,5 @@ if __name__ == "__main__":
             {"label": "Built with anycoder", "url": "https://huggingface.co/spaces/akhaliq/anycoder"},
             "api",
             "gradio"
-        ],
-        mcp_server=True
+        ]
     )
