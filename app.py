@@ -67,10 +67,6 @@ with gr.Blocks(fill_height=True) as demo:
         """
         # 🎨 Z-Image-Turbo
         **Ultra-fast AI image generation** • Generate stunning images in just 8 steps
-        
-        <div style="margin-top: 0.5rem; opacity: 0.8;">
-        Built with <a href="https://huggingface.co/spaces/akhaliq/anycoder" target="_blank" style="color: inherit; text-decoration: underline;">anycoder</a>
-        </div>
         """,
         elem_classes="header-text"
     )
@@ -173,6 +169,7 @@ with gr.Blocks(fill_height=True) as demo:
         <div style="text-align: center; opacity: 0.7; font-size: 0.9em; margin-top: 1rem;">
         <strong>Model:</strong> <a href="https://huggingface.co/Tongyi-MAI/Z-Image-Turbo" target="_blank">Tongyi-MAI/Z-Image-Turbo</a> (Apache 2.0 License) • 
         <strong>Demo by:</strong> <a href="https://x.com/realmrfakename" target="_blank">@mrfakename</a> • 
+        <strong>Redesign by:</strong> AnyCoder • 
         <strong>Optimizations:</strong> <a href="https://huggingface.co/multimodalart" target="_blank">@multimodalart</a> (FA3 + AoTI)
         </div>
         """,
@@ -255,7 +252,6 @@ if __name__ == "__main__":
         }
         """,
         footer_links=[
-            {"label": "Built with anycoder", "url": "https://huggingface.co/spaces/akhaliq/anycoder"},
             "api",
             "gradio"
         ]
