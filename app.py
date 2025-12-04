@@ -45,7 +45,7 @@ examples = [
     ["Portrait of a wise old wizard with a long white beard, holding a glowing crystal staff, magical forest background"],
 ]
 
-# Custom theme with modern aesthetics
+# Custom theme with modern aesthetics (Gradio 6)
 custom_theme = gr.themes.Soft(
     primary_hue="yellow",
     secondary_hue="amber",
