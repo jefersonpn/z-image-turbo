@@ -254,5 +254,6 @@ if __name__ == "__main__":
         footer_links=[
             "api",
             "gradio"
-        ]
+        ],
+        mcp_server=True
     )
