@@ -1,30 +1,52 @@
+import os
+# Consenti fallback a CPU per ops MPS non implementate (necessario per alcuni modelli DiT)
+os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
+
 import torch
-import spaces
 import gradio as gr
 from diffusers import DiffusionPipeline
+
+# Device selection: prefer CUDA, then Apple MPS, fallback CPU
+if torch.cuda.is_available():
+    DEVICE = "cuda"
+    DTYPE = torch.bfloat16
+elif torch.backends.mps.is_available():
+    DEVICE = "mps"
+    # bf16 su MPS è più stabile di fp16 per i DiT (fp16 produce NaN → immagini nere)
+    DTYPE = torch.bfloat16
+else:
+    DEVICE = "cpu"
+    DTYPE = torch.float32
+
+print(f"Using device: {DEVICE} (dtype={DTYPE})")
 
 # Load the pipeline once at startup
 print("Loading Z-Image-Turbo pipeline...")
 pipe = DiffusionPipeline.from_pretrained(
     "Tongyi-MAI/Z-Image-Turbo",
-    torch_dtype=torch.bfloat16,
+    torch_dtype=DTYPE,
     low_cpu_mem_usage=False,
 )
-pipe.to("cuda")
+pipe.to(DEVICE)
 
-# ======== AoTI compilation + FA3 ========
-# pipe.transformer.layers._repeated_blocks = ["ZImageTransformerBlock"]
-# spaces.aoti_blocks_load(pipe.transformer.layers, "zerogpu-aoti/Z-Image", variant="fa3")
+# Ottimizzazioni memoria/velocità (best-effort: alcune pipeline DiT non le supportano)
+for name in ("enable_attention_slicing", "enable_vae_slicing", "enable_vae_tiling"):
+    fn = getattr(pipe, name, None)
+    if callable(fn):
+        try:
+            fn()
+            print(f"  ✓ {name}")
+        except Exception as e:
+            print(f"  ✗ {name}: {e}")
 
 print("Pipeline loaded!")
 
-@spaces.GPU
 def generate_image(prompt, height, width, num_inference_steps, seed, randomize_seed, progress=gr.Progress(track_tqdm=True)):
     """Generate an image from the given prompt."""
     if randomize_seed:
         seed = torch.randint(0, 2**32 - 1, (1,)).item()
-    
-    generator = torch.Generator("cuda").manual_seed(int(seed))
+
+    generator = torch.Generator(DEVICE if DEVICE != "mps" else "cpu").manual_seed(int(seed))
     image = pipe(
         prompt=prompt,
         height=int(height),

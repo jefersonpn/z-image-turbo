@@ -1,5 +1,7 @@
 gradio
+gradio[mcp]
 git+https://github.com/huggingface/diffusers
 transformers
-kernels
-gradio[mcp]
+accelerate
+sentencepiece
+protobuf
